@@ -1,0 +1,219 @@
+// PreLaunch - Shopify Pre-Order Manager
+// Database: Supabase (PostgreSQL)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// Shopify session storage (required by @shopify/shopify-app-session-storage-prisma)
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+
+  @@index([shop])
+}
+
+// Stores Shopify shop information
+model Shop {
+  id                String   @id @default(cuid())
+  shopifyDomain     String   @unique // mystore.myshopify.com
+  accessToken       String   // OAuth access token (encrypted)
+  scope             String   // OAuth scopes granted
+  isActive          Boolean  @default(true)
+  installedAt       DateTime @default(now())
+  uninstalledAt     DateTime?
+
+  // Shop details
+  name              String?
+  email             String?
+  currency          String   @default("USD")
+  timezone          String?
+
+  // Subscription info
+  planName          String   @default("free") // free, starter, pro
+  billingInterval   String   @default("monthly")
+  trialEndsAt       DateTime?
+  subscriptionId    String?  // Shopify recurring charge ID
+
+  // Usage tracking
+  preordersThisMonth Int     @default(0)
+  preordersLimit     Int     @default(10) // Based on plan
+  resetDate          DateTime @default(now()) // Reset monthly
+
+  // Onboarding
+  onboardingCompleted Boolean @default(false)
+
+  // Relations
+  settings          ShopSettings?
+  products          PreOrderProduct[]
+  orders            PreOrderOrder[]
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([shopifyDomain])
+}
+
+// Shop-level settings
+model ShopSettings {
+  id                     String   @id @default(cuid())
+  shopId                 String   @unique
+  shop                   Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  // Default pre-order settings
+  defaultButtonText      String   @default("Pre-Order Now")
+  defaultMessage         String?
+  defaultMaxQuantity     Int?
+
+  // Email settings
+  emailNotifications     Boolean  @default(true)
+  notificationEmail      String?  // If different from shop email
+  notifyOnPreOrder       Boolean  @default(true)
+  notifyBeforeShipDate   Boolean  @default(true)
+  notifyDaysBefore       Int      @default(3)
+
+  // Advanced settings
+  tagOrders              Boolean  @default(true)
+  tagName                String   @default("pre-order")
+  addOrderNote           Boolean  @default(true)
+
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+}
+
+// Pre-order enabled products
+model PreOrderProduct {
+  id                String   @id @default(cuid())
+  shopId            String
+  shop              Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  // Shopify product info
+  shopifyProductId  String   // gid://shopify/Product/123456
+  shopifyVariantId  String?  // If pre-order applies to specific variant
+  productTitle      String
+  variantTitle      String?
+  imageUrl          String?
+  productHandle     String   // URL slug
+
+  // Pre-order configuration
+  isEnabled         Boolean  @default(true)
+  buttonText        String   @default("Pre-Order Now")
+  message           String?
+  expectedShipDate  DateTime?
+  maxQuantity       Int?     // Max pre-orders allowed
+  currentCount      Int      @default(0) // How many pre-orders so far
+
+  // Timestamps
+  enabledAt         DateTime @default(now())
+  disabledAt        DateTime?
+
+  // Relations
+  orders            PreOrderOrder[]
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@unique([shopId, shopifyProductId, shopifyVariantId])
+  @@index([shopId, isEnabled])
+  @@index([shopifyProductId])
+}
+
+// Pre-order orders tracking
+model PreOrderOrder {
+  id                   String   @id @default(cuid())
+  shopId               String
+  shop                 Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  preOrderProductId    String
+  preOrderProduct      PreOrderProduct @relation(fields: [preOrderProductId], references: [id], onDelete: Cascade)
+
+  // Shopify order info
+  shopifyOrderId       String   // gid://shopify/Order/123456
+  orderNumber          String   // #1001
+  orderName            String   // #1001 or ORD-1001
+
+  // Customer info
+  customerId           String?
+  customerEmail        String?
+  customerName         String?
+
+  // Order details
+  quantity             Int
+  pricePerItem         Decimal  @db.Decimal(10, 2)
+  totalPrice           Decimal  @db.Decimal(10, 2)
+  currency             String   @default("USD")
+
+  // Pre-order specific
+  expectedShipDate     DateTime?
+  status               String   @default("pending") // pending, shipped, cancelled
+  shippedAt            DateTime?
+  cancelledAt          DateTime?
+
+  // Tracking
+  fulfillmentStatus    String?  // unfulfilled, partial, fulfilled
+  financialStatus      String?  // pending, paid, refunded
+
+  // Notifications
+  merchantNotified     Boolean  @default(false)
+  customerNotified     Boolean  @default(false)
+
+  // Timestamps
+  orderCreatedAt       DateTime // When Shopify order was created
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@unique([shopId, shopifyOrderId])
+  @@index([shopId, status])
+  @@index([preOrderProductId])
+  @@index([orderCreatedAt])
+}
+
+// Webhook events log (for debugging)
+model WebhookLog {
+  id            String   @id @default(cuid())
+  shopId        String?
+  topic         String   // orders/create, app/uninstalled, etc.
+  payload       Json     // Full webhook payload
+  processed     Boolean  @default(false)
+  processingError String?
+  receivedAt    DateTime @default(now())
+  processedAt   DateTime?
+
+  @@index([shopId, topic, receivedAt])
+}
+
+// Billing events
+model BillingEvent {
+  id                String   @id @default(cuid())
+  shopId            String
+  eventType         String   // subscription_created, subscription_updated, charge_activated
+  planName          String
+  price             Decimal  @db.Decimal(10, 2)
+  chargeId          String?  // Shopify charge ID
+  status            String   // pending, active, cancelled
+
+  createdAt         DateTime @default(now())
+
+  @@index([shopId, createdAt])
+}
