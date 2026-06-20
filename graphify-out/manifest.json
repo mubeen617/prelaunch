@@ -1,0 +1,337 @@
+{
+  "G:\\Projects\\prelaunch\\.graphqlrc.ts": {
+    "mtime": 1781729250.668599,
+    "ast_hash": "bf48f7e63fb571eed72be2de29964ec9",
+    "semantic_hash": "bf48f7e63fb571eed72be2de29964ec9"
+  },
+  "G:\\Projects\\prelaunch\\env.d.ts": {
+    "mtime": 1781729250.6838377,
+    "ast_hash": "fc92052e73b277e6ee9629022345cd0e",
+    "semantic_hash": "fc92052e73b277e6ee9629022345cd0e"
+  },
+  "G:\\Projects\\prelaunch\\package.json": {
+    "mtime": 1781733888.6179998,
+    "ast_hash": "e7bac415e6aee3a94fe2f153df04ef22",
+    "semantic_hash": "e7bac415e6aee3a94fe2f153df04ef22"
+  },
+  "G:\\Projects\\prelaunch\\tsconfig.json": {
+    "mtime": 1781729250.691423,
+    "ast_hash": "e4302b85fde5337b06adb451a10adfef",
+    "semantic_hash": "e4302b85fde5337b06adb451a10adfef"
+  },
+  "G:\\Projects\\prelaunch\\vite.config.ts": {
+    "mtime": 1781729250.691423,
+    "ast_hash": "13b9152eef9ece1faf854514cacbabdb",
+    "semantic_hash": "13b9152eef9ece1faf854514cacbabdb"
+  },
+  "G:\\Projects\\prelaunch\\.vscode\\extensions.json": {
+    "mtime": 1781729250.6711304,
+    "ast_hash": "ee3a34d6033927611ec757510541fe79",
+    "semantic_hash": "ee3a34d6033927611ec757510541fe79"
+  },
+  "G:\\Projects\\prelaunch\\.vscode\\mcp.json": {
+    "mtime": 1781729250.6711304,
+    "ast_hash": "c8b52088dca6876b3a686656a7663122",
+    "semantic_hash": "c8b52088dca6876b3a686656a7663122"
+  },
+  "G:\\Projects\\prelaunch\\app\\db.server.ts": {
+    "mtime": 1781729250.6752605,
+    "ast_hash": "45b670ab42110c252e84e4c16adfd838",
+    "semantic_hash": "45b670ab42110c252e84e4c16adfd838"
+  },
+  "G:\\Projects\\prelaunch\\app\\entry.server.tsx": {
+    "mtime": 1781729250.6752605,
+    "ast_hash": "af1bcfa5c1ee60536cbab9e5d3554928",
+    "semantic_hash": "af1bcfa5c1ee60536cbab9e5d3554928"
+  },
+  "G:\\Projects\\prelaunch\\app\\globals.d.ts": {
+    "mtime": 1781729250.6752605,
+    "ast_hash": "0ed79c85de5bb2f1af5976079d448b19",
+    "semantic_hash": "0ed79c85de5bb2f1af5976079d448b19"
+  },
+  "G:\\Projects\\prelaunch\\app\\root.tsx": {
+    "mtime": 1781729250.6762836,
+    "ast_hash": "ccb781b7f1661f7c8caa6a9a9c7f2492",
+    "semantic_hash": "ccb781b7f1661f7c8caa6a9a9c7f2492"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes.ts": {
+    "mtime": 1781729250.6772904,
+    "ast_hash": "39b8ca4c8fd3fe13c1a91229063068b4",
+    "semantic_hash": "39b8ca4c8fd3fe13c1a91229063068b4"
+  },
+  "G:\\Projects\\prelaunch\\app\\shopify.server.ts": {
+    "mtime": 1781729250.6838377,
+    "ast_hash": "d97486344e5fcb3ab23f9d6f71471900",
+    "semantic_hash": "d97486344e5fcb3ab23f9d6f71471900"
+  },
+  "G:\\Projects\\prelaunch\\app\\lib\\shop.server.ts": {
+    "mtime": 1781729619.9096122,
+    "ast_hash": "c2b05c94c5c8e9c44646e54c1dd37da9",
+    "semantic_hash": "c2b05c94c5c8e9c44646e54c1dd37da9"
+  },
+  "G:\\Projects\\prelaunch\\app\\lib\\validators.server.ts": {
+    "mtime": 1781729596.1584015,
+    "ast_hash": "4b05348fe6c67d9c8feddfdc0a54c5c6",
+    "semantic_hash": "4b05348fe6c67d9c8feddfdc0a54c5c6"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\app.pre-orders.tsx": {
+    "mtime": 1781729854.7098184,
+    "ast_hash": "79e42ffbfaa0c312550605d1ec70c2dc",
+    "semantic_hash": "79e42ffbfaa0c312550605d1ec70c2dc"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\app.products.tsx": {
+    "mtime": 1781729780.7335672,
+    "ast_hash": "9cae0bba79ed13350835ebae6e97f319",
+    "semantic_hash": "9cae0bba79ed13350835ebae6e97f319"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\app.settings.tsx": {
+    "mtime": 1781729899.444543,
+    "ast_hash": "4f807047d6f6b866eda2876b3518a259",
+    "semantic_hash": "4f807047d6f6b866eda2876b3518a259"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\app.tsx": {
+    "mtime": 1781733547.965603,
+    "ast_hash": "e327bb2f25559d2baa5eec6fca481076",
+    "semantic_hash": "e327bb2f25559d2baa5eec6fca481076"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\app._index.tsx": {
+    "mtime": 1781733821.8716183,
+    "ast_hash": "85dceab074062b0302810ff86f3ba221",
+    "semantic_hash": "85dceab074062b0302810ff86f3ba221"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\auth.$.tsx": {
+    "mtime": 1781729250.6808224,
+    "ast_hash": "8b02782ae412571d8bfd07ae153e53d3",
+    "semantic_hash": "8b02782ae412571d8bfd07ae153e53d3"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\webhooks.app.scopes_update.tsx": {
+    "mtime": 1781729250.6828327,
+    "ast_hash": "c387bd8567e6093cb97a0800048dfbe5",
+    "semantic_hash": "c387bd8567e6093cb97a0800048dfbe5"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\webhooks.app.uninstalled.tsx": {
+    "mtime": 1781729250.6828327,
+    "ast_hash": "c60dac6840da2ef8b1f74be4643e63bd",
+    "semantic_hash": "c60dac6840da2ef8b1f74be4643e63bd"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\webhooks.customers.data_request.tsx": {
+    "mtime": 1781730213.0479755,
+    "ast_hash": "a6223882c56fc6f002630bad568f382e",
+    "semantic_hash": "a6223882c56fc6f002630bad568f382e"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\webhooks.customers.redact.tsx": {
+    "mtime": 1781730217.928964,
+    "ast_hash": "f3fcc4499c688965c6d5b26185286ccb",
+    "semantic_hash": "f3fcc4499c688965c6d5b26185286ccb"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\webhooks.orders.create.tsx": {
+    "mtime": 1781733761.4376793,
+    "ast_hash": "cb9d1cff7d78fa6ecc60fdb4bc8cb4fd",
+    "semantic_hash": "cb9d1cff7d78fa6ecc60fdb4bc8cb4fd"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\webhooks.orders.updated.tsx": {
+    "mtime": 1781730187.1196244,
+    "ast_hash": "7bfbbbdacb8097e3821b4d16be37196e",
+    "semantic_hash": "7bfbbbdacb8097e3821b4d16be37196e"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\webhooks.shop.redact.tsx": {
+    "mtime": 1781730219.9625666,
+    "ast_hash": "75c7cfa0e2fb0779ebea000603f6b39d",
+    "semantic_hash": "75c7cfa0e2fb0779ebea000603f6b39d"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\auth.login\\error.server.tsx": {
+    "mtime": 1781729250.6818273,
+    "ast_hash": "8096b855a172ed797cb003eabf774fb5",
+    "semantic_hash": "8096b855a172ed797cb003eabf774fb5"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\auth.login\\route.tsx": {
+    "mtime": 1781729250.6818273,
+    "ast_hash": "eebbc0e20f2746ed48b1d6f4998cf32f",
+    "semantic_hash": "eebbc0e20f2746ed48b1d6f4998cf32f"
+  },
+  "G:\\Projects\\prelaunch\\app\\services\\analytics.server.ts": {
+    "mtime": 1781729528.6445234,
+    "ast_hash": "30d8b75f9461b13620eb7f54fcff7d54",
+    "semantic_hash": "30d8b75f9461b13620eb7f54fcff7d54"
+  },
+  "G:\\Projects\\prelaunch\\app\\services\\preorder.server.ts": {
+    "mtime": 1781730244.6488955,
+    "ast_hash": "91a75bd6fed3595fcd065e55ba875f7f",
+    "semantic_hash": "91a75bd6fed3595fcd065e55ba875f7f"
+  },
+  "G:\\Projects\\prelaunch\\app\\services\\shopify-api.server.ts": {
+    "mtime": 1781729461.7561278,
+    "ast_hash": "9c2f9073fe59328dcde712357e4b3d8e",
+    "semantic_hash": "9c2f9073fe59328dcde712357e4b3d8e"
+  },
+  "G:\\Projects\\prelaunch\\prisma\\migrations\\001_init\\migration.sql": {
+    "mtime": 1781730309.4066317,
+    "ast_hash": "213fcce012a7297dff3e8f93a8a5ee36",
+    "semantic_hash": "213fcce012a7297dff3e8f93a8a5ee36"
+  },
+  "G:\\Projects\\prelaunch\\CHANGELOG.md": {
+    "mtime": 1781729250.6721518,
+    "ast_hash": "45500552fdf587664cdc0e9fcc325811",
+    "semantic_hash": "45500552fdf587664cdc0e9fcc325811"
+  },
+  "G:\\Projects\\prelaunch\\pnpm-workspace.yaml": {
+    "mtime": 1781729250.6858473,
+    "ast_hash": "807f5e86fa35282f677b944f6732e200",
+    "semantic_hash": "807f5e86fa35282f677b944f6732e200"
+  },
+  "G:\\Projects\\prelaunch\\README.md": {
+    "mtime": 1781729250.6731524,
+    "ast_hash": "6a578994b58a3c623fe5ee3d59d81307",
+    "semantic_hash": "6a578994b58a3c623fe5ee3d59d81307"
+  },
+  "G:\\Projects\\prelaunch\\.agents\\rules\\graphify.md": {
+    "mtime": 1781729040.2804837,
+    "ast_hash": "a0e4d192b9e2e17256124dbfc8e24e6a",
+    "semantic_hash": "a0e4d192b9e2e17256124dbfc8e24e6a"
+  },
+  "G:\\Projects\\prelaunch\\.agents\\workflows\\graphify.md": {
+    "mtime": 1781729040.282516,
+    "ast_hash": "84de69efd46ab0b8430393bd4188f8f2",
+    "semantic_hash": "84de69efd46ab0b8430393bd4188f8f2"
+  },
+  "G:\\Projects\\prelaunch\\.github\\CODE_OF_CONDUCT.md": {
+    "mtime": 1781729250.6628735,
+    "ast_hash": "de490d7d36677382a0a141186b25b2eb",
+    "semantic_hash": "de490d7d36677382a0a141186b25b2eb"
+  },
+  "G:\\Projects\\prelaunch\\.github\\CONTRIBUTING.md": {
+    "mtime": 1781729250.6628735,
+    "ast_hash": "9844c981aeee0f1d0f239f29ad3fa30e",
+    "semantic_hash": "9844c981aeee0f1d0f239f29ad3fa30e"
+  },
+  "G:\\Projects\\prelaunch\\.github\\dependabot.yml": {
+    "mtime": 1781729250.66438,
+    "ast_hash": "d61885d031afa9de97fb69c981680149",
+    "semantic_hash": "d61885d031afa9de97fb69c981680149"
+  },
+  "G:\\Projects\\prelaunch\\.github\\ISSUE_TEMPLATE.md": {
+    "mtime": 1781729250.6628735,
+    "ast_hash": "29f00b1237a637ca02d25f71544f8a36",
+    "semantic_hash": "29f00b1237a637ca02d25f71544f8a36"
+  },
+  "G:\\Projects\\prelaunch\\.github\\PULL_REQUEST_TEMPLATE.md": {
+    "mtime": 1781729250.66438,
+    "ast_hash": "01fefd74fa97566a7241bfd2040d62c7",
+    "semantic_hash": "01fefd74fa97566a7241bfd2040d62c7"
+  },
+  "G:\\Projects\\prelaunch\\.github\\workflows\\ci.yml": {
+    "mtime": 1781729250.665448,
+    "ast_hash": "07b222560839a8f033d0c2810f17e711",
+    "semantic_hash": "07b222560839a8f033d0c2810f17e711"
+  },
+  "G:\\Projects\\prelaunch\\.github\\workflows\\cla.yml": {
+    "mtime": 1781729250.6664534,
+    "ast_hash": "71fddc575eb7aa899f79562383bad37a",
+    "semantic_hash": "71fddc575eb7aa899f79562383bad37a"
+  },
+  "G:\\Projects\\prelaunch\\.github\\workflows\\close-waiting-for-response-issues.yml": {
+    "mtime": 1781729250.6664534,
+    "ast_hash": "4aec44f75d4a545cf8f7e2aa415e16d3",
+    "semantic_hash": "4aec44f75d4a545cf8f7e2aa415e16d3"
+  },
+  "G:\\Projects\\prelaunch\\.github\\workflows\\convert-to-js.yml": {
+    "mtime": 1781729250.6674533,
+    "ast_hash": "0a7e45a7167af2bd6609377da7feee65",
+    "semantic_hash": "0a7e45a7167af2bd6609377da7feee65"
+  },
+  "G:\\Projects\\prelaunch\\.github\\workflows\\remove-labels-on-activity.yml": {
+    "mtime": 1781729250.6674533,
+    "ast_hash": "ab000f9d4fa8e0fb43fd28777376ee40",
+    "semantic_hash": "ab000f9d4fa8e0fb43fd28777376ee40"
+  },
+  "G:\\Projects\\prelaunch\\.shopify\\project.json": {
+    "mtime": 1781732834.7383647,
+    "ast_hash": "d2301c1705d19c6c53fe76ae20f487d1",
+    "semantic_hash": "d2301c1705d19c6c53fe76ae20f487d1"
+  },
+  "G:\\Projects\\prelaunch\\vercel.json": {
+    "mtime": 1781733879.0678298,
+    "ast_hash": "e3c59d61e8b5942543b3482c1766e3a1",
+    "semantic_hash": "e3c59d61e8b5942543b3482c1766e3a1"
+  },
+  "G:\\Projects\\prelaunch\\.shopify\\dev-bundle\\manifest.json": {
+    "mtime": 1781732871.8547697,
+    "ast_hash": "8a69168eedd70e5ab64932c201f18bf1",
+    "semantic_hash": "8a69168eedd70e5ab64932c201f18bf1"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\api.cron.ship-date-reminders.tsx": {
+    "mtime": 1781733736.6032195,
+    "ast_hash": "d1c8eaeb4190aa6f00e51178e2a4a862",
+    "semantic_hash": "d1c8eaeb4190aa6f00e51178e2a4a862"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\app.billing.callback.tsx": {
+    "mtime": 1781733519.1000752,
+    "ast_hash": "7be742423c8ee4de9ad8fed2b920acdd",
+    "semantic_hash": "7be742423c8ee4de9ad8fed2b920acdd"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\app.billing.tsx": {
+    "mtime": 1781733510.690233,
+    "ast_hash": "286f10d2cab79396db78dea02a38bad3",
+    "semantic_hash": "286f10d2cab79396db78dea02a38bad3"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\app.onboarding.tsx": {
+    "mtime": 1781733805.848693,
+    "ast_hash": "fa17fb93fa2bc28a9aeee4d440f60bb6",
+    "semantic_hash": "fa17fb93fa2bc28a9aeee4d440f60bb6"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\privacy.tsx": {
+    "mtime": 1781733404.344303,
+    "ast_hash": "ed1e6274f19fb78c0bbc308874ca346b",
+    "semantic_hash": "ed1e6274f19fb78c0bbc308874ca346b"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\support.tsx": {
+    "mtime": 1781733446.6534903,
+    "ast_hash": "59dc2d0f0ad799b0d0ae9f2da167d00e",
+    "semantic_hash": "59dc2d0f0ad799b0d0ae9f2da167d00e"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\terms.tsx": {
+    "mtime": 1781733420.3341262,
+    "ast_hash": "3fea00f8cad00259964744cb105ce2d2",
+    "semantic_hash": "3fea00f8cad00259964744cb105ce2d2"
+  },
+  "G:\\Projects\\prelaunch\\app\\routes\\_index.tsx": {
+    "mtime": 1781733683.8367782,
+    "ast_hash": "53606de6d4446a866040e08770377d35",
+    "semantic_hash": "53606de6d4446a866040e08770377d35"
+  },
+  "G:\\Projects\\prelaunch\\app\\services\\billing.server.ts": {
+    "mtime": 1781733453.8249025,
+    "ast_hash": "e7fd4284ffb6a9e388e2c6a5dda0847f",
+    "semantic_hash": "e7fd4284ffb6a9e388e2c6a5dda0847f"
+  },
+  "G:\\Projects\\prelaunch\\app\\services\\email.server.ts": {
+    "mtime": 1781733723.3260636,
+    "ast_hash": "1f22a74282406d102fa303d918d2257c",
+    "semantic_hash": "1f22a74282406d102fa303d918d2257c"
+  },
+  "G:\\Projects\\prelaunch\\extensions\\prelaunch-theme\\package.json": {
+    "mtime": 1781733312.1283467,
+    "ast_hash": "66ee26cbd37e4fa2ef85cc614b05940e",
+    "semantic_hash": "66ee26cbd37e4fa2ef85cc614b05940e"
+  },
+  "G:\\Projects\\prelaunch\\extensions\\prelaunch-theme\\assets\\preorder.js": {
+    "mtime": 1781733560.968419,
+    "ast_hash": "56f4f1b1e063e0a4925900feb71dd05d",
+    "semantic_hash": "56f4f1b1e063e0a4925900feb71dd05d"
+  },
+  "G:\\Projects\\prelaunch\\extensions\\prelaunch-theme\\locales\\en.default.json": {
+    "mtime": 1781733314.49062,
+    "ast_hash": "45414684bd36ec9c4ffd289935764994",
+    "semantic_hash": "45414684bd36ec9c4ffd289935764994"
+  },
+  "G:\\Projects\\prelaunch\\CLAUDE.md": {
+    "mtime": 1781733277.7084906,
+    "ast_hash": "f32890dd04163db7d70fdb5b08e7aef7",
+    "semantic_hash": "f32890dd04163db7d70fdb5b08e7aef7"
+  },
+  "G:\\Projects\\prelaunch\\prelaunch-blueprint.md": {
+    "mtime": 1781728821.9142106,
+    "ast_hash": "2d09daf4c1437717259f95a020c73d98",
+    "semantic_hash": "2d09daf4c1437717259f95a020c73d98"
+  }
+}

@@ -6,7 +6,6 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   const { payload, shop, topic } = await authenticate.webhook(request);
   const webhookPayload = payload as any;
 
-  console.log(`[GDPR] customers/redact from ${shop}`);
 
   const shopRecord = await prisma.shop.findUnique({
     where: { shopifyDomain: shop },

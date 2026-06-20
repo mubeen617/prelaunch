@@ -1,0 +1,10 @@
+api_version = "2025-01"
+type = "theme"
+name = "PreLaunch Pre-Order Button"
+uid = "c0b5cb88-9e8a-1999-ee71-a185107b905424ea1698"
+
+[settings]
+  [[settings.fields]]
+    key = "enabled"
+    type = "boolean"
+    name = "Enable PreLaunch extension"

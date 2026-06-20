@@ -1,6 +1,12 @@
 # PreLaunch - Shopify Pre-Order Manager App
 
-client_id = ""
+client_id = "d45f1d4dd958ff0ba11bddb3891d2289"
+name = "Pre Launch"
+application_url = "https://example.com"
+embedded = true
+
+[auth]
+redirect_urls = [ "https://example.com/api/auth" ]
 
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes

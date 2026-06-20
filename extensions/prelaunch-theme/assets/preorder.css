@@ -1,0 +1,217 @@
+/* ============================================
+   PreLaunch Pre-Order Extension Styles
+   ============================================
+   All styles are scoped with .prelaunch- prefix
+   to avoid conflicts with theme styles.
+   ============================================ */
+
+/* ---------- CSS Custom Properties (Defaults) ---------- */
+.prelaunch-preorder {
+  --prelaunch-btn-bg: #1a1a2e;
+  --prelaunch-btn-text: #ffffff;
+  --prelaunch-btn-hover-bg: #16213e;
+  --prelaunch-badge-bg: #e94560;
+  --prelaunch-badge-text: #ffffff;
+  --prelaunch-align: stretch;
+  --prelaunch-radius: 6px;
+  --prelaunch-font-size: 1rem;
+  --prelaunch-spacing: 0.75rem;
+  --prelaunch-transition: 200ms ease;
+}
+
+/* ---------- Container ---------- */
+.prelaunch-preorder {
+  display: flex;
+  flex-direction: column;
+  align-items: var(--prelaunch-align);
+  gap: var(--prelaunch-spacing);
+  width: 100%;
+  margin: 1rem 0;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+/* ---------- Badge ---------- */
+.prelaunch-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25em 0.75em;
+  background-color: var(--prelaunch-badge-bg);
+  color: var(--prelaunch-badge-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+/* ---------- Ship Date ---------- */
+.prelaunch-ship-date {
+  margin: 0;
+  font-size: 0.875rem;
+  color: inherit;
+  opacity: 0.8;
+}
+
+/* ---------- Custom Message ---------- */
+.prelaunch-message {
+  margin: 0;
+  font-size: 0.875rem;
+  color: inherit;
+  opacity: 0.75;
+  font-style: italic;
+}
+
+/* ---------- Spots Remaining ---------- */
+.prelaunch-spots {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--prelaunch-badge-bg);
+}
+
+/* ---------- Form ---------- */
+.prelaunch-form {
+  width: 100%;
+  display: flex;
+  align-items: var(--prelaunch-align);
+}
+
+/* ---------- Button ---------- */
+.prelaunch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 2rem;
+  background-color: var(--prelaunch-btn-bg);
+  color: var(--prelaunch-btn-text);
+  font-size: var(--prelaunch-font-size);
+  font-weight: 600;
+  font-family: inherit;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 2px solid transparent;
+  border-radius: var(--prelaunch-radius);
+  cursor: pointer;
+  transition: background-color var(--prelaunch-transition),
+              transform var(--prelaunch-transition),
+              box-shadow var(--prelaunch-transition);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.prelaunch-btn:hover:not(:disabled) {
+  background-color: var(--prelaunch-btn-hover-bg);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.prelaunch-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.prelaunch-btn:focus-visible {
+  outline: 3px solid var(--prelaunch-btn-bg);
+  outline-offset: 3px;
+}
+
+.prelaunch-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Button States ---------- */
+.prelaunch-btn__spinner {
+  display: none;
+  animation: prelaunch-spin 1s linear infinite;
+}
+
+.prelaunch-btn--loading .prelaunch-btn__text {
+  visibility: hidden;
+  width: 0;
+  overflow: hidden;
+}
+
+.prelaunch-btn--loading .prelaunch-btn__spinner {
+  display: inline-flex;
+}
+
+.prelaunch-btn--added {
+  background-color: #27ae60;
+}
+
+@keyframes prelaunch-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Collection Badge ---------- */
+.prelaunch-collection-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2;
+  padding: 0.25em 0.625em;
+  background-color: var(--prelaunch-badge-bg, #e94560);
+  color: var(--prelaunch-badge-text, #ffffff);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+}
+
+.prelaunch-collection-badge__icon {
+  flex-shrink: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media screen and (max-width: 749px) {
+  .prelaunch-preorder {
+    --prelaunch-font-size: 0.9375rem;
+  }
+
+  .prelaunch-btn {
+    padding: 0.875rem 1.5rem;
+  }
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .prelaunch-btn {
+    transition: none;
+  }
+
+  .prelaunch-btn:hover:not(:disabled) {
+    transform: none;
+  }
+
+  .prelaunch-btn__spinner {
+    animation-duration: 2s;
+  }
+}
+
+/* ---------- High Contrast Mode ---------- */
+@media (forced-colors: active) {
+  .prelaunch-btn {
+    border: 2px solid ButtonText;
+  }
+
+  .prelaunch-badge,
+  .prelaunch-collection-badge {
+    border: 1px solid CanvasText;
+  }
+}

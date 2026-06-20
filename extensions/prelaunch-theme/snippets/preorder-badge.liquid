@@ -1,0 +1,27 @@
+{% comment %}
+  PreLaunch Pre-Order Badge Snippet
+  Shows a small "Pre-Order" badge on product cards in collections.
+
+  Usage in theme:
+    {% render 'preorder-badge', product: product %}
+
+  This snippet checks the product's prelaunch.enabled metafield
+  and renders a badge if pre-orders are active.
+{% endcomment %}
+
+{%- liquid
+  assign prelaunch_enabled = product.metafields.prelaunch.enabled.value
+-%}
+
+{%- if prelaunch_enabled -%}
+  <span
+    class="prelaunch-collection-badge"
+    aria-label="{{ 'preorder_button.badge_text' | t }}"
+  >
+    <svg class="prelaunch-collection-badge__icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/>
+      <polyline points="12 6 12 12 16 14"/>
+    </svg>
+    {{ 'preorder_button.badge_text' | t }}
+  </span>
+{%- endif -%}

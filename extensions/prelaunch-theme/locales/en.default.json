@@ -1,0 +1,14 @@
+{
+  "preorder_button": {
+    "default_button_text": "Pre-Order Now",
+    "expected_ship_date": "Expected to ship {{ date }}",
+    "spots_remaining": "{{ count }} spots remaining",
+    "sold_out": "Pre-Order Sold Out",
+    "badge_text": "Pre-Order",
+    "adding_to_cart": "Adding...",
+    "added_to_cart": "Added to Cart",
+    "unavailable": "Unavailable",
+    "line_item_property_label": "Pre-Order",
+    "line_item_property_value": "Yes"
+  }
+}

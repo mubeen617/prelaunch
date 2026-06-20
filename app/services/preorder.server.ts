@@ -3,6 +3,8 @@ import type { AdminApiContext } from "@shopify/shopify-app-remix/server";
 import {
   updateProductMetafields,
   clearProductMetafields,
+  setVariantInventoryPolicy,
+  getProduct,
   type PreOrderMetafields,
 } from "./shopify-api.server";
 
@@ -108,6 +110,18 @@ export const PreOrderService = {
       };
 
       await updateProductMetafields(admin, input.shopifyProductId, metafields);
+
+      // Set inventory policy to CONTINUE so product can be purchased at 0 stock
+      try {
+        const productData = await getProduct(admin, input.shopifyProductId);
+        for (const edge of productData.variants.edges) {
+          if (edge.node.inventoryPolicy !== "CONTINUE") {
+            await setVariantInventoryPolicy(admin, edge.node.id, "CONTINUE");
+          }
+        }
+      } catch {
+        // Non-fatal: pre-order still works, just won't override inventory policy
+      }
 
       return { success: true, product };
     } catch (error) {

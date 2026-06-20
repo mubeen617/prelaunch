@@ -1,5 +1,5 @@
 import type { LoaderFunctionArgs } from "@remix-run/node";
-import { json } from "@remix-run/node";
+import { json, redirect } from "@remix-run/node";
 import { useLoaderData } from "@remix-run/react";
 import {
   Page,
@@ -28,24 +28,44 @@ import { TitleBar } from "@shopify/app-bridge-react";
 import { authenticate } from "../shopify.server";
 import { getOrCreateShop } from "../lib/shop.server";
 import { AnalyticsService } from "../services/analytics.server";
+import { AppCache } from "../lib/cache.server";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { session } = await authenticate.admin(request);
 
   const shop = await getOrCreateShop(session);
-  const stats = await AnalyticsService.getOverviewStats(shop.id);
-  const recentOrders = await AnalyticsService.getRecentPreOrders(shop.id, 10);
-  const chartData = await AnalyticsService.getPreOrdersOverTime(shop.id, 30);
-  const topProducts = await AnalyticsService.getTopProducts(shop.id, 5);
+
+  if (!shop.onboardingCompleted) {
+    throw redirect("/app/onboarding");
+  }
+
+  const cacheKey = `dashboard:${shop.id}`;
+  let dashboardData = AppCache.get<{
+    stats: Awaited<ReturnType<typeof AnalyticsService.getOverviewStats>>;
+    recentOrders: Awaited<ReturnType<typeof AnalyticsService.getRecentPreOrders>>;
+    chartData: Awaited<ReturnType<typeof AnalyticsService.getPreOrdersOverTime>>;
+    topProducts: Awaited<ReturnType<typeof AnalyticsService.getTopProducts>>;
+  }>(cacheKey);
+
+  if (!dashboardData) {
+    const [stats, recentOrders, chartData, topProducts] = await Promise.all([
+      AnalyticsService.getOverviewStats(shop.id),
+      AnalyticsService.getRecentPreOrders(shop.id, 10),
+      AnalyticsService.getPreOrdersOverTime(shop.id, 30),
+      AnalyticsService.getTopProducts(shop.id, 5),
+    ]);
+    dashboardData = { stats, recentOrders, chartData, topProducts };
+    AppCache.set(cacheKey, dashboardData, 30_000);
+  }
 
   return json({
-    stats,
-    recentOrders: recentOrders.map((o) => ({
+    stats: dashboardData.stats,
+    recentOrders: dashboardData.recentOrders.map((o) => ({
       ...o,
       orderCreatedAt: o.orderCreatedAt.toISOString(),
     })),
-    chartData,
-    topProducts,
+    chartData: dashboardData.chartData,
+    topProducts: dashboardData.topProducts,
     shopName: shop.name || shop.shopifyDomain,
     planName: shop.planName,
     usage: {

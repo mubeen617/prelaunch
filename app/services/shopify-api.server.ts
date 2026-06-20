@@ -115,6 +115,21 @@ const UPDATE_ORDER = `#graphql
   }
 `;
 
+const UPDATE_VARIANT_INVENTORY_POLICY = `#graphql
+  mutation productVariantUpdate($input: ProductVariantInput!) {
+    productVariantUpdate(input: $input) {
+      productVariant {
+        id
+        inventoryPolicy
+      }
+      userErrors {
+        field
+        message
+      }
+    }
+  }
+`;
+
 // ===== Types =====
 
 export interface ShopifyProduct {
@@ -323,5 +338,27 @@ export async function updateOrderNote(
   if (json.data?.orderUpdate?.userErrors?.length > 0) {
     const errors = json.data.orderUpdate.userErrors;
     throw new Error(`Failed to update order note: ${errors.map((e: { message: string }) => e.message).join(", ")}`);
+  }
+}
+
+export async function setVariantInventoryPolicy(
+  admin: AdminApiContext,
+  variantId: string,
+  policy: "CONTINUE" | "DENY"
+): Promise<void> {
+  const response = await admin.graphql(UPDATE_VARIANT_INVENTORY_POLICY, {
+    variables: {
+      input: {
+        id: variantId,
+        inventoryPolicy: policy,
+      },
+    },
+  });
+
+  const json = await response.json();
+
+  if (json.data?.productVariantUpdate?.userErrors?.length > 0) {
+    const errors = json.data.productVariantUpdate.userErrors;
+    throw new Error(`Failed to update inventory policy: ${errors.map((e: { message: string }) => e.message).join(", ")}`);
   }
 }

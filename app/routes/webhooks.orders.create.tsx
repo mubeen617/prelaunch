@@ -1,15 +1,13 @@
 import type { ActionFunctionArgs } from "@remix-run/node";
-import { authenticate } from "../shopify.server";
+import { authenticate, unauthenticated } from "../shopify.server";
 import prisma from "../db.server";
 import { incrementPreOrderCount } from "../lib/shop.server";
+import { EmailService } from "../services/email.server";
+import { AppCache } from "../lib/cache.server";
+import { updateOrderTags, updateOrderNote } from "../services/shopify-api.server";
 
 export const action = async ({ request }: ActionFunctionArgs) => {
   const { payload, shop, topic } = await authenticate.webhook(request);
-
-  console.log(`[Webhook] orders/create from ${shop}`, {
-    orderId: (payload as any).admin_graphql_api_id,
-    orderNumber: (payload as any).order_number,
-  });
 
   // Log the webhook
   const shopRecord = await prisma.shop.findUnique({
@@ -26,7 +24,6 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   });
 
   if (!shopRecord) {
-    console.log(`[Webhook] Shop not found: ${shop}`);
     return new Response("OK", { status: 200 });
   }
 
@@ -104,17 +101,61 @@ export const action = async ({ request }: ActionFunctionArgs) => {
               disabledAt: new Date(),
             },
           });
-          console.log(
-            `[Webhook] Auto-disabled pre-order for ${preOrderProduct.productTitle} (max quantity reached)`
-          );
         }
       }
     }
 
     if (hasPreOrderItem) {
-      console.log(
-        `[Webhook] Pre-order detected in order ${webhookPayload.name} from ${shop}`
-      );
+      AppCache.invalidate(`dashboard:${shopRecord.id}`);
+
+      // Tag order and add note via Shopify Admin API
+      try {
+        const { admin } = await unauthenticated.admin(shop);
+        const tagName = shopRecord.settings?.tagOrders !== false
+          ? (shopRecord.settings?.tagName || "pre-order")
+          : null;
+
+        if (tagName) {
+          const existingTags = webhookPayload.tags ? webhookPayload.tags.split(",").map((t: string) => t.trim()) : [];
+          if (!existingTags.includes(tagName)) {
+            await updateOrderTags(admin, webhookPayload.admin_graphql_api_id, [...existingTags, tagName]);
+          }
+        }
+
+        if (shopRecord.settings?.addOrderNote !== false) {
+          const preOrderItems = lineItems.filter((item: any) => preOrderMap.has(String(item.product_id)));
+          const shipDates = preOrderItems
+            .map((item: any) => preOrderMap.get(String(item.product_id))?.expectedShipDate)
+            .filter(Boolean)
+            .map((d: Date) => new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }));
+
+          const noteText = shipDates.length > 0
+            ? `Pre-order: Expected to ship on ${shipDates[0]}`
+            : "Pre-order: Ship date pending";
+          await updateOrderNote(admin, webhookPayload.admin_graphql_api_id, noteText);
+        }
+      } catch (tagError) {
+        console.error("[Webhook] Failed to tag/note order:", tagError);
+      }
+
+      // Send email notification to merchant
+      const lastItem = lineItems.find((item: any) => preOrderMap.has(String(item.product_id)));
+      const matchedProduct = lastItem ? preOrderMap.get(String(lastItem.product_id)) : null;
+
+      if (matchedProduct) {
+        await EmailService.sendPreOrderNotification(shopRecord.id, {
+          orderName: webhookPayload.name || `#${webhookPayload.order_number}`,
+          customerName: webhookPayload.customer
+            ? `${webhookPayload.customer.first_name || ""} ${webhookPayload.customer.last_name || ""}`.trim()
+            : null,
+          customerEmail: webhookPayload.email || webhookPayload.contact_email || null,
+          productTitle: matchedProduct.productTitle,
+          quantity: lastItem.quantity,
+          totalPrice: parseFloat(lastItem.price) * lastItem.quantity,
+          currency: webhookPayload.currency || "USD",
+          expectedShipDate: matchedProduct.expectedShipDate,
+        });
+      }
     }
 
     // Mark webhook as processed

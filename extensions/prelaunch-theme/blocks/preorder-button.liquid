@@ -1,0 +1,190 @@
+{% comment %}
+  PreLaunch Pre-Order Button Block
+  Reads product metafields from the "prelaunch" namespace and renders
+  a pre-order button when pre-orders are enabled for the product.
+{% endcomment %}
+
+{%- liquid
+  assign prelaunch_enabled = product.metafields.prelaunch.enabled.value
+  assign button_text = product.metafields.prelaunch.button_text.value
+  assign ship_date = product.metafields.prelaunch.ship_date.value
+  assign max_quantity = product.metafields.prelaunch.max_quantity.value
+  assign custom_message = product.metafields.prelaunch.message.value
+
+  unless button_text and button_text != blank
+    assign button_text = 'preorder_button.default_button_text' | t
+  endunless
+-%}
+
+{%- if prelaunch_enabled -%}
+  {%- if ship_date -%}
+    {%- assign formatted_ship_date = ship_date | date: "%B %-d, %Y" -%}
+  {%- endif -%}
+
+  <div
+    class="prelaunch-preorder"
+    id="prelaunch-preorder-{{ section.id }}"
+    data-product-id="{{ product.id }}"
+    data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+    data-max-quantity="{{ max_quantity }}"
+    style="
+      --prelaunch-btn-bg: {{ block.settings.button_color }};
+      --prelaunch-btn-text: {{ block.settings.button_text_color }};
+      --prelaunch-btn-hover-bg: {{ block.settings.button_hover_color }};
+      --prelaunch-badge-bg: {{ block.settings.badge_color }};
+      --prelaunch-badge-text: {{ block.settings.badge_text_color }};
+      --prelaunch-align: {{ block.settings.alignment }};
+    "
+  >
+    {%- if block.settings.show_badge -%}
+      <span class="prelaunch-badge" aria-label="{{ 'preorder_button.badge_text' | t }}">
+        {{ 'preorder_button.badge_text' | t }}
+      </span>
+    {%- endif -%}
+
+    {%- if ship_date and block.settings.show_ship_date -%}
+      <p class="prelaunch-ship-date" aria-live="polite">
+        {{ 'preorder_button.expected_ship_date' | t: date: formatted_ship_date }}
+      </p>
+    {%- endif -%}
+
+    {%- if custom_message and custom_message != blank and block.settings.show_message -%}
+      <p class="prelaunch-message">{{ custom_message }}</p>
+    {%- endif -%}
+
+    {%- if max_quantity and max_quantity > 0 and block.settings.show_quantity_remaining -%}
+      <p class="prelaunch-spots" aria-live="polite" data-prelaunch-spots>
+        {{ 'preorder_button.spots_remaining' | t: count: max_quantity }}
+      </p>
+    {%- endif -%}
+
+    <form
+      method="post"
+      action="/cart/add"
+      class="prelaunch-form"
+      id="prelaunch-form-{{ section.id }}"
+      data-prelaunch-form
+    >
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" data-prelaunch-variant-input>
+      <input type="hidden" name="quantity" value="1">
+      <input type="hidden" name="properties[{{ 'preorder_button.line_item_property_label' | t }}]" value="{{ 'preorder_button.line_item_property_value' | t }}">
+
+      {%- if ship_date -%}
+        <input type="hidden" name="properties[Expected Ship Date]" value="{{ formatted_ship_date }}">
+      {%- endif -%}
+
+      <button
+        type="submit"
+        class="prelaunch-btn"
+        data-prelaunch-btn
+        aria-label="{{ button_text }}"
+        {% if product.selected_or_first_available_variant.available == false %}disabled{% endif %}
+      >
+        <span class="prelaunch-btn__text" data-prelaunch-btn-text>{{ button_text }}</span>
+        <span class="prelaunch-btn__spinner" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+          </svg>
+        </span>
+      </button>
+    </form>
+  </div>
+
+  {{ 'preorder.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'preorder.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Pre-Order Button",
+  "target": "section",
+  "enabled_on": {
+    "templates": ["product"],
+    "groups": ["custom.product"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Button Style"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button background color",
+      "default": "#1a1a2e"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_color",
+      "label": "Button hover color",
+      "default": "#16213e"
+    },
+    {
+      "type": "header",
+      "content": "Badge Style"
+    },
+    {
+      "type": "color",
+      "id": "badge_color",
+      "label": "Badge background color",
+      "default": "#e94560"
+    },
+    {
+      "type": "color",
+      "id": "badge_text_color",
+      "label": "Badge text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "flex-start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Right" },
+        { "value": "stretch", "label": "Full width" }
+      ],
+      "default": "stretch"
+    },
+    {
+      "type": "header",
+      "content": "Display Options"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show pre-order badge",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_ship_date",
+      "label": "Show expected ship date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_message",
+      "label": "Show custom message",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity_remaining",
+      "label": "Show spots remaining",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

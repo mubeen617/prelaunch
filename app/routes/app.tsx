@@ -27,6 +27,7 @@ export default function App() {
         <Link to="/app/products">Products</Link>
         <Link to="/app/pre-orders">Pre-Orders</Link>
         <Link to="/app/settings">Settings</Link>
+        <Link to="/app/billing">Billing</Link>
       </NavMenu>
       <Outlet />
     </AppProvider>
