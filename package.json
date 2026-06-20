@@ -43,7 +43,7 @@
     "react-dom": "^18.2.0",
     "recharts": "^3.8.1",
     "resend": "^4.8.0",
-    "vite-tsconfig-paths": "^5.0.1",
+    "vite-tsconfig-paths": "^6.1.1",
     "zod": "^4.4.3"
   },
   "devDependencies": {
@@ -61,7 +61,7 @@
     "happy-dom": "^20.10.5",
     "prettier": "^3.2.4",
     "typescript": "^5.2.2",
-    "vite": "^6.2.2",
+    "vite": "^8.0.16",
     "vitest": "^4.1.9"
   },
   "workspaces": {
@@ -77,13 +77,13 @@
     "@graphql-codegen/client-preset": "4.7.0",
     "@graphql-codegen/typescript-operations": "4.5.0",
     "minimatch": "9.0.5",
-    "vite": "^6.2.2"
+    "vite": "^8.0.16"
   },
   "overrides": {
     "@graphql-tools/url-loader": "8.0.16",
     "@graphql-codegen/client-preset": "4.7.0",
     "@graphql-codegen/typescript-operations": "4.5.0",
     "minimatch": "9.0.5",
-    "vite": "^6.2.2"
+    "vite": "^8.0.16"
   }
 }
