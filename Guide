@@ -1,0 +1,538 @@
+PreLaunch - Complete Deployment Guide
+  
+  Your app is code-complete and ready for production. Here's your step-by-step guide to go live:                                                                
+     
+  ---
+  Phase 1: Set Up Production Infrastructure (30 min)
+
+  1.1 Create Production Database (Supabase)
+
+  # Visit https://supabase.com and create free account
+  # Create new project: "prelaunch-prod"
+  # Copy connection strings from Settings > Database
+
+  Get these values:
+  - DATABASE_URL - Direct connection (for Prisma migrations)
+  - DIRECT_URL - Transaction pooler (for app runtime)
+
+  1.2 Set Up Email Service (Resend)
+
+  # Visit https://resend.com
+  # Create free account (100 emails/day free)
+  # Go to API Keys > Create API Key
+  # Copy the key (starts with re_...)
+
+  1.3 Create Vercel Account
+
+  # Visit https://vercel.com
+  # Sign up with GitHub
+  # Install Vercel CLI
+  npm i -g vercel
+
+  # Login
+  vercel login
+
+  ---
+  Phase 2: Deploy to Vercel (15 min)
+
+  2.1 Link Project
+
+  cd G:\Projects\prelaunch
+  vercel link
+  # Follow prompts: create new project, name it "prelaunch"
+
+  2.2 Set Environment Variables
+
+  # Shopify credentials (from Partner Dashboard)
+  vercel env add SHOPIFY_API_KEY
+  # Paste your API key when prompted
+
+  vercel env add SHOPIFY_API_SECRET
+  # Paste your API secret
+
+  vercel env add SCOPES
+  # Enter: read_products,write_products,read_orders,write_orders,read_inventory,write_inventory,read_customers,read_fulfillments
+
+  vercel env add SHOPIFY_APP_URL
+  # Enter: https://prelaunch.vercel.app (you'll update this after first deploy)
+
+  # Database
+  vercel env add DATABASE_URL
+  # Paste Supabase transaction pooler URL
+
+  vercel env add DIRECT_URL
+  # Paste Supabase direct connection URL
+
+  # Email
+  vercel env add RESEND_API_KEY
+  # Paste your Resend API key
+
+  # Session secret (generate random 32-char string)
+  vercel env add SESSION_SECRET
+  # Generate: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+
+  # Cron protection
+  vercel env add CRON_SECRET
+  # Generate another random string: node -e "console.log(require('crypto').randomBytes(16).toString('hex'))"
+
+  # Select "Production" for all prompts
+
+  2.3 Run Database Migrations
+
+  # Set DATABASE_URL locally to run migrations
+  # Copy the DIRECT_URL from Supabase
+
+  DATABASE_URL="postgresql://postgres:..." npx prisma migrate deploy
+
+  # You should see: "All migrations have been successfully applied"
+
+  2.4 Deploy to Production
+
+  vercel --prod
+
+  # Wait for build (2-3 minutes)
+  # Copy the production URL (e.g., https://prelaunch-abc123.vercel.app)
+
+  2.5 Update Shopify App URL
+
+  In Shopify Partner Dashboard:
+  1. Go to Apps > PreLaunch
+  2. Configuration > App URL: https://your-vercel-url.vercel.app
+  3. Configuration > Allowed redirection URL(s):
+    - https://your-vercel-url.vercel.app/auth/callback
+    - https://your-vercel-url.vercel.app/auth/shopify/callback
+  4. Save
+
+  Update Vercel env var:
+  vercel env rm SHOPIFY_APP_URL production
+  vercel env add SHOPIFY_APP_URL
+  # Enter your actual Vercel URL
+  # Select "Production"
+
+  # Redeploy with new URL
+  vercel --prod
+
+  ---
+  Phase 3: Test on Development Store (20 min)
+
+  3.1 Install App
+
+  1. Go to Shopify Partner Dashboard > Apps > PreLaunch
+  2. Click "Select store" > Choose your development store
+  3. Click "Install app"
+  4. App should load in Shopify admin
+
+  3.2 Complete Onboarding
+
+  1. Click through the 3-step onboarding wizard
+  2. Enable pre-order on a test product
+  3. Set button text: "Pre-Order - Ships June 2026"
+  4. Set expected ship date: 1 month from now
+
+  3.3 Test Storefront
+
+  1. Go to Online Store > Themes
+  2. Click "Customize"
+  3. Navigate to a product page
+  4. Add App Block: "PreLaunch Pre-Order Button"
+  5. Save and view live store
+  6. Verify pre-order button shows (not "Add to Cart")
+
+  3.4 Test Pre-Order Flow
+
+  1. Add pre-order product to cart and checkout
+  2. Complete purchase with test payment
+  3. Go back to PreLaunch app > Pre-Orders
+  4. Verify order appears with "pre-order" tag
+  5. Check email notifications (if RESEND_API_KEY set)
+
+  3.5 Test Billing
+
+  1. Go to Billing tab
+  2. Try upgrading to Starter plan
+  3. Shopify should show billing approval screen
+  4. Approve (test charges are free in dev stores)
+  5. Verify plan upgraded
+
+  If any step fails, check Vercel logs:
+  vercel logs --prod
+
+  ---
+  Phase 4: Create App Store Listing Assets (2-3 hours)
+
+  4.1 App Icon (Required)
+
+  Specs: 512x512px PNG, transparent background
+
+  Design options:
+  - Use Canva (free): canva.com/create/app-icon
+  - Use Figma community templates
+  - Hire on Fiverr ($5-20)
+
+  Tips:
+  - Simple, bold design
+  - Recognizable at small sizes
+  - Use brand color + white icon
+  - Consider: shopping bag, clock, "pre" text
+
+  4.2 Screenshots (Required - minimum 5)
+
+  Specs: 1280x800px PNG
+
+  What to capture:
+  1. Dashboard - Overview with stats and chart
+  2. Product List - Products with pre-order badges
+  3. Enable Modal - Configuration form
+  4. Storefront Button - Pre-order button on product page
+  5. Pre-Order Management - Orders list with filters
+
+  How to take screenshots:
+  # Use Chrome DevTools
+  # 1. Open app in browser
+  # 2. F12 > Toggle device toolbar
+  # 3. Set dimensions: 1280x800
+  # 4. Capture screenshot: Cmd/Ctrl+Shift+P > "Capture screenshot"
+
+  Polish tips:
+  - Add sample data (create 5-10 fake pre-orders)
+  - Use professional product images
+  - Annotate with arrows/callouts (use Figma/Canva)
+  - Show key features highlighted
+
+  4.3 Demo Video (Optional but Recommended - 60 seconds)
+
+  Script:
+  0:00-0:10 - Problem: "Out of stock products = lost sales"
+  0:10-0:25 - Solution: Show enabling pre-order (3 clicks)
+  0:25-0:40 - Show storefront button in action
+  0:40-0:50 - Show dashboard with pre-orders
+  0:50-1:00 - CTA: "Install PreLaunch today"
+
+  Tools:
+  - Record with Loom (free): loom.com
+  - Edit with CapCut (free): capcut.com
+  - Or use OBS Studio (free screen recorder)
+
+  ---
+  Phase 5: Write App Listing Content (1 hour)
+
+  5.1 Short Description (120 chars max)
+
+  Enable pre-orders in 3 clicks. Sell out-of-stock products. Increase revenue. Simple, transparent pricing.
+
+  5.2 Long Description
+
+  Template:
+  # Accept Pre-Orders on Out-of-Stock Products
+
+  PreLaunch lets Shopify merchants capture sales before products arrive.
+
+  ## Why Merchants Choose PreLaunch
+
+  ✅ **3-Click Setup** - Enable pre-orders on any product instantly
+  ✅ **Zero Inventory Needed** - Sell products at 0 stock
+  ✅ **Auto-Tagged Orders** - Pre-orders automatically tagged
+  ✅ **Beautiful Storefront** - Custom button text & ship dates
+  ✅ **Real-Time Dashboard** - Track all pre-orders in one place
+  ✅ **Email Notifications** - Get notified on every pre-order
+
+  ## Perfect For
+
+  - **Fashion Brands** - Sell seasonal collections early
+  - **Electronics Stores** - Launch new products with confidence
+  - **Handmade Sellers** - Offer made-to-order items
+  - **Limited Editions** - Gauge demand before production
+
+  ## Features
+
+  **Free Plan**
+  - 10 pre-orders/month
+  - Custom button text
+  - Expected ship dates
+  - Automatic order tagging
+  - Email notifications
+
+  **Starter Plan ($14.99/mo)**
+  - 100 pre-orders/month
+  - All Free features
+  - Priority support
+
+  **Pro Plan ($29.99/mo)**
+  - Unlimited pre-orders
+  - Advanced analytics
+  - Bulk actions
+  - Dedicated support
+
+  ## Support
+
+  Email: support@prelaunch-app.com
+  Response time: < 24 hours
+
+  5.3 Installation Instructions
+
+  1. Click "Add app"
+  2. Approve permissions
+  3. Complete 3-step onboarding
+  4. Enable pre-orders on your first product
+  5. View your storefront - pre-order button is live!
+
+  No coding required. Works with all themes.
+
+  5.4 FAQ Content
+
+  Add to /app/routes/support.tsx:
+  Q: Will this work with my theme?
+  A: Yes! PreLaunch works with all Shopify themes using App Blocks.
+
+  Q: What happens when inventory arrives?
+  A: Simply disable pre-orders and the button returns to "Add to Cart".
+
+  Q: Can I customize the button text?
+  A: Yes! Customize per product or set a default in Settings.
+
+  Q: Do I need coding skills?
+  A: No! Everything is point-and-click.
+
+  Q: What if I exceed my plan limit?
+  A: You'll see a notification to upgrade. Pre-orders are paused until you upgrade.
+
+  ---
+  Phase 6: Legal Pages (30 min)
+
+  6.1 Privacy Policy
+
+  Already created at: app/routes/privacy.tsx
+
+  Action needed: Update contact info
+  // Find this line and update:
+  <Text>Contact: support@prelaunch-app.com</Text>
+
+  6.2 Terms of Service
+
+  Already created at: app/routes/terms.tsx
+
+  Action needed: Review and update company info
+
+  6.3 Support Email
+
+  Set up forwarding:
+  1. Create email: support@your-domain.com
+  2. Or use Gmail: prelaunch.app.support@gmail.com
+  3. Set up auto-responder:
+  Thanks for contacting PreLaunch!
+  We'll respond within 24 hours.
+
+  ---
+  Phase 7: Submit to App Store (15 min)
+
+  7.1 Pre-Submission Checklist
+
+  # Run final tests
+  npm run build
+  npm run test
+
+  # Check for console.logs (should only see error logs)
+  grep -r "console.log" app/routes app/services | grep -v "console.error" | wc -l
+  # Should return 0 or 1 (email fallback)
+
+  # Test production deployment
+  vercel --prod
+
+  # Test on dev store end-to-end
+
+  7.2 Submit in Partner Dashboard
+
+  1. Go to: Shopify Partner Dashboard > Apps > PreLaunch
+  2. Click: "App listings" tab
+  3. Click: "Create listing"
+
+  Fill in ALL fields:
+
+  Basic Information:
+  - App name: PreLaunch
+  - Developer name: Your name/company
+  - Support email: support@your-email.com
+  - App URL: https://your-vercel-url.vercel.app
+  - Category: Store management
+
+  Media:
+  - Upload icon (512x512px)
+  - Upload 5+ screenshots
+  - Upload demo video (if created)
+
+  Pricing:
+  - Free plan: $0 (10 pre-orders/month)
+  - Starter: $14.99/month (100 pre-orders)
+  - Pro: $29.99/month (unlimited)
+
+  Description:
+  - Paste short description
+  - Paste long description
+  - Paste installation instructions
+
+  Privacy & Legal:
+  - Privacy policy URL: https://your-vercel-url.vercel.app/privacy
+  - Terms URL: https://your-vercel-url.vercel.app/terms
+  - Support URL: https://your-vercel-url.vercel.app/support
+
+  OAuth Scopes:
+  - ✅ read_products
+  - ✅ write_products
+  - ✅ read_orders
+  - ✅ write_orders
+  - ✅ read_inventory
+  - ✅ write_inventory
+  - ✅ read_customers
+  - ✅ read_fulfillments
+
+  GDPR Webhooks:
+  - ✅ customers/data_request: /webhooks/customers/data_request
+  - ✅ customers/redact: /webhooks/customers/redact
+  - ✅ shop/redact: /webhooks/shop/redact
+
+  3. Click: "Submit for review"
+
+  ---
+  Phase 8: While Waiting for Approval (3-10 days)
+
+  8.1 Set Up Marketing
+
+  Landing Page:
+  - Already created at app/routes/_index.tsx
+  - Update with real contact info
+  - Add email capture form (Mailchimp/ConvertKit)
+
+  Social Media:
+  # Create accounts
+  Twitter: @PreLaunchApp
+  LinkedIn: PreLaunch
+
+  Content to Prepare:
+  1. Blog post: "How to Accept Pre-Orders on Shopify"
+  2. Twitter thread: Problem → Solution → Demo
+  3. Reddit post: r/shopify (avoid spam, be helpful)
+
+  8.2 Prepare Launch Assets
+
+  Email to send on approval:
+  Subject: PreLaunch is Live on Shopify App Store! 🚀
+
+  We just launched PreLaunch - accept pre-orders in 3 clicks.
+
+  First 50 users get 50% off Pro plan (lifetime).
+
+  Install: [App Store Link]
+
+  Places to post:
+  - Indie Hackers
+  - r/SideProject
+  - r/shopify
+  - Shopify Partners Slack
+  - Your Twitter/LinkedIn
+
+  ---
+  Phase 9: Post-Approval (Launch Day)
+
+  9.1 App Approved ✅
+
+  Shopify will email you. Then:
+
+  1. Get App Store URL: Something like shopify.com/apps/prelaunch
+  2. Update CLAUDE.md with live URL
+  3. Test installation from App Store (not Partner Dashboard)
+
+  9.2 Launch Checklist
+
+  # Day 1
+  - [ ] Post on Twitter with demo video
+  - [ ] Post in r/shopify (helpful, not spammy)
+  - [ ] Post in Indie Hackers "Show IH"
+  - [ ] Email anyone who asked for updates
+  - [ ] Post in Shopify Partners Slack
+
+  # Week 1
+  - [ ] Respond to ALL reviews within 4 hours
+  - [ ] Fix any bugs immediately
+  - [ ] Ask first 10 users for feedback call
+  - [ ] Create case study from happy user
+
+  # Month 1
+  - [ ] Write 2 blog posts/week for SEO
+  - [ ] Consider Google Ads ("shopify pre-order app")
+  - [ ] Reach out to 5 Shopify YouTubers
+
+  ---
+  Monitoring & Support
+
+  Daily Tasks
+
+  # Check Vercel logs for errors
+  vercel logs --prod --since 24h
+
+  # Check for support emails
+  # Respond within 24 hours
+
+  # Monitor reviews on App Store
+  # Respond to ALL reviews (good and bad)
+
+  Weekly Tasks
+
+  # Check analytics
+  vercel analytics
+
+  # Review error logs
+  # Check Supabase metrics (database size)
+  # Plan features based on user feedback
+
+  Key Metrics to Track
+
+  - Installs: Track in Partner Dashboard
+  - Active shops: Query your Shop table
+  - Activation rate: % who enable first pre-order
+  - Conversion rate: Free → Paid
+  - Churn: Uninstalls per month
+  - MRR: Monthly recurring revenue
+
+  ---
+  Emergency Contacts
+
+  Vercel Down:
+  - Check: status.vercel.com
+  - Support: vercel.com/support
+
+  Supabase Down:
+  - Check: status.supabase.com
+  - Support: supabase.com/dashboard (support chat)
+
+  Shopify Issues:
+  - Check: status.shopify.com
+  - Support: partners.shopify.com/support
+
+  Critical Bug:
+  # Roll back deployment
+  vercel rollback
+
+  # Check logs
+  vercel logs --prod --since 1h
+
+  # Fix and redeploy
+  git commit -am "fix: critical bug description"
+  git push
+  vercel --prod
+
+  ---
+  Your Next 3 Steps (Right Now)
+
+  1. Deploy to Vercel (30 min)
+  vercel link
+  vercel env add ... # (all variables)
+  vercel --prod
+  2. Test on dev store (20 min)
+    - Install, onboard, enable pre-order, test checkout
+  3. Create app icon (30 min)
+    - Use Canva or hire on Fiverr
+
+  Then continue with screenshots → listing → submit!
+
+  ---
+  Need help with any specific step? Let me know and I'll guide you through it in detail.    
