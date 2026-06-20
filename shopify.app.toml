@@ -2,11 +2,11 @@
 
 client_id = "d45f1d4dd958ff0ba11bddb3891d2289"
 name = "Pre Launch"
-application_url = "https://example.com"
+application_url = "https://prelaunch-e789.vercel.app"
 embedded = true
 
 [auth]
-redirect_urls = [ "https://example.com/api/auth" ]
+redirect_urls = [ "https://prelaunch-e789.vercel.app/api/auth" ]
 
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
